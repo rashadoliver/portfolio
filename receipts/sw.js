@@ -1,6 +1,6 @@
 /* Receipts service worker: the app shell is cached so the site opens offline and installs as an app.
    Nothing here sends data anywhere; it only stores copies of files the page already downloaded. */
-const VERSION = 'receipts-10cf5ec927';
+const VERSION = 'receipts-c7378a4080';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const RUNTIME_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
 

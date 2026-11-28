@@ -1055,6 +1055,17 @@ dialog.sheetfull .pbody{overflow:visible}
 .st-cand .badges{grid-column:2;display:flex;gap:6px}
 .start-strip button.primary{background:var(--primary);color:var(--on-primary)}.start-strip button.primary svg{color:var(--on-primary)}.start-strip button.primary small{color:var(--on-primary);opacity:.85}
 @media (max-width:860px){.st-talk,.st-how{grid-template-columns:minmax(0,1fr)}.st-box textarea{min-height:260px}.story h1{font-size:24px}}
+.acct-opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.acct-opt{display:flex;gap:14px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-m);padding:14px 16px;cursor:pointer;color:var(--fg)}
+.acct-opt:hover{border-color:var(--primary);background:var(--primary-soft)}
+.acct-opt[disabled]{opacity:.55;cursor:not-allowed}
+.acct-opt b{display:block;font-size:15px}.acct-opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.acct-opt svg{width:22px;height:22px;color:var(--primary);flex-shrink:0;margin-top:2px}
+.acct-opt .gl{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);flex-shrink:0}
+.acct-opt.main{border-color:var(--primary)}
+.acct-me{display:flex;gap:12px;align-items:center;margin-top:8px}.acct-me img,.acct-me .pav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft);color:var(--on-primary-soft);font-weight:700}
+.acct-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--surface);box-shadow:var(--shadow-2);border-radius:var(--r-pill);padding:8px 8px 8px 18px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px);font-size:14px}
+@media (max-width:760px){.acct-banner{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -1861,6 +1872,7 @@ function save(keys){
   setSaveState('Saving…',true);clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));setSaveState(projectFile.handle&&S.prefs.autosaveFile?'Saved · file':'Saved')}catch(e){setSaveState('Not saved: storage blocked',true)}},300);
   if(projectFile.handle&&S.prefs.autosaveFile){clearTimeout(fileTimer);fileTimer=setTimeout(()=>writeProjectFile(true),1500)}
+  try{acctQueue()}catch(e){}
 }
 function activeResume(){if(!S.activeId||!S.resumes[S.activeId]){S.activeId=S.order.find(id=>S.resumes[id])||null;if(!S.activeId){newResume(BLANK_RESUME(),'My résumé','blank')}}return S.resumes[S.activeId]}
 function setActive(id){if(S.resumes[id]){S.activeId=id;save(['meta'])}}
@@ -2496,7 +2508,7 @@ function renderLanding(m){
   <section class="l-sec"><div class="l-about one"><div><div class="quote">“The goal of your life should not be a solid résumé. Build an interesting story and the résumé falls into place. These tools are how I translate it.”</div><p class="who">Rashad Oliver · Howard University ’23 · 13 internships, including Microsoft, the NBA, Emerson Collective, and Raymond James · Finance at Google · career advice on TikTok as @rashadtheintern</p></div></div></section>
   <section class="l-sec"><h2>Questions</h2><div class="faq">
     <details><summary>Is it free?</summary><p>Yes. There is no account and nothing to buy. The whole thing is one web page that runs in your browser.</p></details>
-    <details><summary>Where does my information go?</summary><p>Nowhere. It is stored in your browser on this device, and in project files you choose to save to your computer. Nothing is uploaded, and there is no server that could read it. The only thing that ever leaves is a package you export yourself, if you opt in to the résumé book.</p></details>
+    <details><summary>Where does my information go?</summary><p>By default, nowhere: it is saved in your browser on this device. If you choose “Continue with Google”, it is also saved to a private, hidden folder in your own Google Drive so you can open it on any device. Only you can see it; Rashad never receives it. The only thing that ever reaches Rashad is a résumé-book package you export and send yourself.</p></details>
     <details><summary>Can I bring in the résumé I already have?</summary><p>Yes. Drop a PDF, Word file, LinkedIn export, or pasted text anywhere on the page. We detect the sections, entries, dates, and bullets, show you what we found, and let you re-tag anything before it is saved.</p></details>
     <details><summary>How do I get a PDF?</summary><p>One click in the toolbar. The PDF is generated on your device with standard fonts, one column, real text, so applicant tracking systems can read it. Word and plain text are one click away too.</p></details>
     <details><summary>Does it work on a phone?</summary><p>Yes. Ticking, the bank, the check, and the interview all work on a phone; the interview is best there, with your keyboard’s microphone. Designing the page is more comfortable on a laptop.</p></details>
@@ -2533,9 +2545,10 @@ VIEWS.prefs=function(m){let bytes=0;try{bytes=(localStorage.getItem(KEY)||'').le
     ${framed?'':`<div class="card"><h3>Appearance</h3><div class="setrow"><div><b>Theme</b><span>Follows your device by default.</span></div><div class="seg" role="tablist">${[['system','System'],['light','Light'],['dark','Dark']].map(o=>`<button role="tab" aria-selected="${t===o[0]}" data-theme-pref="${o[0]}">${o[1]}</button>`).join('')}</div></div></div>`}
     <div class="card"><h3>Your files</h3><div class="setrow"><div><b>Project file</b><span>Everything in one file: all résumés, kit, letters, interview notes, jobs (${Math.round(bytes/1024)} KB). Keep it with your documents; open it on any computer.</span></div><div class="row"><button class="btn btn-filled sm" id="pf-save">${ICONS.download} Save</button><button class="btn btn-outline sm" id="pf-open">${ICONS.upload} Open</button></div></div>
       ${FS_OK?`<div class="setrow"><div><b>Keep the file updated as I work</b><span>${projectFile.handle?'Writing to '+esc(projectFile.name):'Save a project file first; then every change is written to it.'}</span></div><label class="check" style="padding:0"><input type="checkbox" id="pf-auto" ${S.prefs.autosaveFile?'checked':''} ${projectFile.handle?'':'disabled'}><span class="vh">Autosave</span></label></div>`:''}
-      <div class="setrow"><div><b>Where your work is right now</b><span>This browser’s storage on this device. It survives closing the tab, not clearing site data or switching computers. Nothing is uploaded anywhere.</span></div></div></div>
+      <div class="setrow"><div><b>Where your work is right now</b><span>${acctInfo()&&acctReady()?'This browser, plus a private folder in your Google Drive (signed in as '+esc(acctInfo().email)+').':'This browser’s storage on this device. It survives closing the tab, not clearing site data or switching computers. Sign in with Google (Account, below) to keep it safe everywhere.'}</span></div></div></div>
     ${framed?'':`<div class="card"><h3>Install</h3><div class="setrow"><div><b>${standalone()?'Installed as an app':'Install Receipts as an app'}</b><span>${standalone()?'You are running the installed version. It works offline and opens from your dock or home screen.':'Opens in its own window, works offline, and sits in your dock or home screen. Nothing changes about where your data lives.'}</span></div>${standalone()?'':`<button class="btn btn-outline sm" id="inst-btn" ${installPrompt?'':'title="If the button does nothing, use your browser menu: Install Receipts / Add to Home Screen"'}>Install</button>`}</div></div>`}
     <div class="card"><h3>Builder</h3><div class="setrow"><div><b>Section tips</b><span>Short coaching notes at the top of each section.</span></div><button class="btn btn-outline sm" id="tips-reset">Show them again</button></div><div class="setrow"><div><b>Landing page</b><span>Show the introduction page on Home.</span></div><button class="btn btn-outline sm" id="land-show">Show it</button></div></div>
+    ${(()=>{const info=acctInfo();return `<div class="card"><h3>Account</h3><div class="setrow"><div><b>${info&&acctReady()?esc(info.email):"Keep your work safe"}</b><span>${info&&acctReady()?"Saving to a private folder in your Google Drive.":"Sign in with Google to save to your own Drive and open your work on any device, or download a backup file."}</span></div><button class="btn btn-outline sm" id="set-acct">${info&&acctReady()?"Manage":"Set up"}</button></div></div>`})()}
     <div class="card"><h3>Résumé book</h3><div class="setrow"><div><b>Get in front of recruiters</b><span>${esc(BOOK.owner)} compiles a curated book of résumés for recruiters hiring early-career talent. Opt in from any résumé; you review every detail first.</span></div><button class="btn btn-outline sm" id="set-book">Add me</button></div>${S.book&&S.book.consentAt?`<div class="setrow"><div><b>You opted in ${relTime(S.book.consentAt)}</b><span>Export again any time to update your package. To be removed, ${BOOK.email?'email '+esc(BOOK.email):'contact '+esc(BOOK.owner)}.</span></div></div>`:''}</div>
     <div class="card"><h3>Owner tools</h3><div class="setrow"><div><b>Compile the résumé book</b><span>For ${esc(BOOK.owner)}: drop the packages people sent, filter, and download the PDF book and roster.</span></div><a class="btn btn-outline sm" href="#book" data-go="book">Open</a></div></div>
     <div class="card"><h3>Start over</h3><div class="setrow"><div><b>Erase local data</b><span>Removes everything stored in this browser. Project files you saved are not touched.</span></div><button class="btn btn-danger sm" id="reset">Erase</button></div></div>
@@ -2547,6 +2560,7 @@ VIEWS.prefs=function(m){let bytes=0;try{bytes=(localStorage.getItem(KEY)||'').le
   $('#pf-open',m).onclick=openProjectFile;
   const auto=$('#pf-auto',m);if(auto)auto.onchange=()=>{S.prefs.autosaveFile=auto.checked;save(['meta']);toast(auto.checked?'Autosaving to your file':'Autosave off')};
   const ib=$('#inst-btn',m);if(ib)ib.onclick=installApp;
+  const sa=$('#set-acct',m);if(sa)sa.onclick=openAccountDialog;
   const sb=$('#set-book',m);if(sb)sb.onclick=()=>openBookSignup(activeResume());
   $('#tips-reset',m).onclick=()=>{S.prefs.seenTips={};save(['meta']);toast('Tips will show again')};
   $('#land-show',m).onclick=()=>go('home-intro');
@@ -3896,6 +3910,62 @@ VIEWS.story=function(m){const r=activeResume();const st=storyState();const jobs=
       if(st.idx<jobs.length-1){st.idx++;st.step='talk'}else st.step='done';save(['meta']);render();window.scrollTo(0,0)}}
   if(step==='done'){B('#st-open').onclick=()=>{S.prefs.skipLanding=true;save(['meta']);go('builder')};B('#st-again').onclick=()=>{st.step='jobs';save(['meta']);render()}}
 };
+
+/* ===================== Account: sign in with Google, save to the person's own Google Drive (hidden app folder). Nothing goes to Rashad. ===================== */
+const GOOGLE_CLIENT_ID='';
+const ACCT_KEY='receipts.account';
+const DRIVE_FILE='receipts-data.json';
+const ACCT={token:null,exp:0,fileId:null,syncing:false,timer:null,lastSync:null,err:null,client:null,gisLoading:null};
+function acctInfo(){try{return JSON.parse(localStorage.getItem(ACCT_KEY)||'null')}catch(e){return null}}
+function setAcctInfo(v){try{if(v)localStorage.setItem(ACCT_KEY,JSON.stringify(v));else localStorage.removeItem(ACCT_KEY)}catch(e){}}
+function acctReady(){return !!GOOGLE_CLIENT_ID&&!framed&&/^https:$/.test(location.protocol)}
+function acctLive(){return !!ACCT.token&&Date.now()<ACCT.exp-60000}
+function loadGIS(){if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();if(ACCT.gisLoading)return ACCT.gisLoading;ACCT.gisLoading=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>{ACCT.gisLoading=null;rej(new Error('Could not reach Google. Check your connection.'))};document.head.appendChild(s)});return ACCT.gisLoading}
+function requestToken(prompt){return loadGIS().then(()=>new Promise((res,rej)=>{const info=acctInfo();ACCT.client=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.appdata openid email profile',hint:info&&info.email||undefined,callback:r=>{if(r.error){rej(new Error(r.error_description||r.error));return}ACCT.token=r.access_token;ACCT.exp=Date.now()+(+r.expires_in||3600)*1000;res()},error_callback:e=>rej(new Error(e&&e.type==='popup_closed'?'Sign-in window closed':'Sign-in did not finish'))});ACCT.client.requestAccessToken({prompt:prompt==null?'':prompt})}))}
+async function gfetch(url,opts={}){const r=await fetch(url,Object.assign({},opts,{headers:Object.assign({Authorization:'Bearer '+ACCT.token},opts.headers||{})}));if(r.status===401){ACCT.token=null;throw new Error('expired')}if(!r.ok)throw new Error('Google Drive error '+r.status);return r}
+async function driveFind(){const q=encodeURIComponent(`name='${DRIVE_FILE}'`);const r=await gfetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)&pageSize=5`);const d=await r.json();return (d.files||[])[0]||null}
+async function driveRead(id){const r=await gfetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);return r.json()}
+async function driveWrite(data){const body=JSON.stringify(data);if(ACCT.fileId){await gfetch(`https://www.googleapis.com/upload/drive/v3/files/${ACCT.fileId}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body});return}
+  const b='rcpt'+Math.random().toString(36).slice(2);const meta=JSON.stringify({name:DRIVE_FILE,parents:['appDataFolder'],mimeType:'application/json'});
+  const r=await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`});ACCT.fileId=(await r.json()).id}
+/* Merge: keep every résumé, job, and person from both sides; where both have the same one, the newer edit wins. */
+function stateHasContent(d){return !!d&&Object.values(d.resumes||{}).some(r=>!resumeIsBlank(r))||!!(d&&d.network&&d.network.people&&d.network.people.length)||!!(d&&d.jobs&&d.jobs.length)}
+function mergeStates(local,remote){const newer=(a,b)=>new Date(a&&a.updatedAt||0)>=new Date(b&&b.updatedAt||0);const base=deepClone(newer(remote,local)?remote:local);const other=newer(remote,local)?local:remote;
+  base.resumes=base.resumes||{};Object.entries(other.resumes||{}).forEach(([id,r])=>{const mine=base.resumes[id];if(!mine){if(!resumeIsBlank(r)){base.resumes[id]=deepClone(r);(base.order=base.order||[]).push(id)}}else if(new Date(r.updatedAt||0)>new Date(mine.updatedAt||0))base.resumes[id]=deepClone(r)});
+  base.order=(base.order||[]).filter((id,i,a)=>base.resumes[id]&&a.indexOf(id)===i);Object.keys(base.resumes).forEach(id=>{if(!base.order.includes(id))base.order.push(id)});
+  /* drop untouched blank résumés when there is real work */
+  if(base.order.some(id=>!resumeIsBlank(base.resumes[id]))){base.order=base.order.filter(id=>{const r=base.resumes[id];if(resumeIsBlank(r)&&r.source==='blank'&&!(r.history&&r.history.length)){delete base.resumes[id];return false}return true})}
+  const byId=(a,b,key)=>{const out=(a||[]).map(x=>deepClone(x));(b||[]).forEach(x=>{const i=out.findIndex(y=>y[key]===x[key]);if(i<0)out.push(deepClone(x));else if(new Date(x.updatedAt||0)>new Date(out[i].updatedAt||0))out[i]=deepClone(x)});return out};
+  base.jobs=byId(base.jobs,other.jobs,'id');base.network=base.network||{people:[]};base.network.people=byId(base.network.people,other.network&&other.network.people,'id');
+  base.interviews=Object.assign({},other.interviews||{},base.interviews||{});
+  if(!base.resumes[base.activeId])base.activeId=base.order[0]||null;base.updatedAt=nowISO();return base}
+async function acctSignIn(){if(!acctReady()){toast(framed?'Open the website version to sign in.':'Google sign-in is not set up yet.');return}
+  try{await requestToken('select_account');const u=await (await gfetch('https://www.googleapis.com/oauth2/v3/userinfo')).json();setAcctInfo({email:u.email,name:u.name||u.email,picture:u.picture||'',since:nowISO()});await acctPull(true);toast('Signed in. Your work now saves to your Google Drive.');render()}catch(e){if(String(e.message)!=='Sign-in window closed')toast(e.message||'Sign-in failed')}}
+async function acctReconnect(){try{await requestToken('');await acctPull(false);render();toast('Reconnected')}catch(e){toast(e.message||'Could not reconnect')}}
+async function acctPull(first){ACCT.syncing=true;acctPaint();try{const f=await driveFind();if(f){ACCT.fileId=f.id;const remote=await driveRead(f.id);if(remote&&remote.v===2&&remote.resumes){const localHas=stateHasContent(S);const merged=localHas?mergeStates(S,remote):remote;adoptState(merged);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}await driveWrite(S);ACCT.lastSync=Date.now();ACCT.err=null}catch(e){ACCT.err=e.message}finally{ACCT.syncing=false;acctPaint()}}
+function acctQueue(){if(!acctInfo()||!acctReady())return;clearTimeout(ACCT.timer);ACCT.timer=setTimeout(acctPush,2500);acctPaint()}
+async function acctPush(){if(!acctLive()){acctPaint();return}ACCT.syncing=true;acctPaint();try{await driveWrite(S);ACCT.lastSync=Date.now();ACCT.err=null}catch(e){ACCT.err=e.message==='expired'?null:e.message}finally{ACCT.syncing=false;acctPaint()}}
+function acctSignOut(){const t=ACCT.token;ACCT.token=null;ACCT.fileId=null;setAcctInfo(null);try{if(t&&window.google)google.accounts.oauth2.revoke(t,()=>{})}catch(e){}render();toast('Signed out. Your work stays on this computer and in your Google Drive.')}
+function acctPaint(){const chip=$('#btn-files');if(!chip)return;chip.removeAttribute('data-go');chip.setAttribute('href','#');chip.setAttribute('role','button');const info=acctInfo();
+  if(info&&acctReady()){const live=acctLive();chip.innerHTML=`<span class="dot" style="color:${!live?'var(--warn)':ACCT.err?'var(--bad)':'var(--ok)'}"></span><span>${!live?'Reconnect to sync':ACCT.syncing?'Syncing…':ACCT.err?'Sync paused':'Saved to Google'}</span>`;chip.title=info.email}
+  else{chip.innerHTML=`<span class="dot" style="color:var(--muted)"></span><span>Save my work</span>`;chip.title='Keep your work safe'}
+  chip.onclick=e=>{e.preventDefault();openAccountDialog()}}
+function openAccountDialog(){const info=acctInfo();const ok=acctReady();
+  if(info&&ok){const live=acctLive();openDialog(`<h2>Your account</h2><div class="acct-me">${info.picture?`<img src="${esc(info.picture)}" alt="" referrerpolicy="no-referrer">`:`<span class="pav">${esc((info.name||'?')[0])}</span>`}<div><b>${esc(info.name)}</b><div class="small muted">${esc(info.email)}</div></div></div>
+    <p class="small" style="margin-top:12px">${live?(ACCT.err?'Sync paused: '+esc(ACCT.err):'Everything saves to a private folder in your Google Drive'+(ACCT.lastSync?`, last at ${new Date(ACCT.lastSync).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`:'')+'.'):'Google asks you to reconnect about once an hour or when you come back. Your work is still saved on this computer.'}</p>
+    <p class="small muted" style="margin-top:8px">Only you can see it. It lives in a hidden app folder in your own Google Drive; Rashad and Receipts never receive it. To delete it: Google Drive → Settings → Manage apps → Receipts → Delete hidden app data.</p>
+    <div class="dlg-actions"><button class="btn btn-text" id="ac-out" style="margin-right:auto">Sign out</button><button class="btn btn-outline" id="ac-file">Download a backup file</button>${live?`<button class="btn btn-filled" id="ac-sync">Sync now</button>`:`<button class="btn btn-filled" id="ac-re">Reconnect</button>`}</div>`);
+    $('#ac-out').onclick=()=>{closeDialog();acctSignOut()};$('#ac-file').onclick=()=>{closeDialog();saveProjectFile()};const sy=$('#ac-sync');if(sy)sy.onclick=async()=>{closeDialog();await acctPull(false);toast(ACCT.err?'Sync failed: '+ACCT.err:'Synced')};const re=$('#ac-re');if(re)re.onclick=()=>{closeDialog();acctReconnect()};return}
+  openDialog(`<h2>Keep your work safe</h2><p class="muted">Right now your work is saved in this browser only. Pick a way to keep it.</p>
+  <div class="acct-opts">
+    <button type="button" class="acct-opt main" id="ac-google" ${ok?'':'disabled'}><span class="gl">G</span><span><b>Continue with Google</b><small>${ok?'Sign in once. Your work saves to a private folder in your own Google Drive and opens on any device. Nobody else, including Rashad, can see it.':framed?'Available on the website version of Receipts.':'Coming soon.'}</small></span></button>
+    <button type="button" class="acct-opt" id="ac-file2">${ICONS.download}<span><b>Download a backup file</b><small>One file with everything. Open it on any computer from Settings &amp; data.</small></span></button>
+    <button type="button" class="acct-opt" id="ac-home">${ICONS.phone||ICONS.doc}<span><b>Add to your home screen</b><small>On iPhone: Share → Add to Home Screen. Keeps Safari from clearing your work.</small></span></button></div>`);
+  $('#ac-google').onclick=()=>{closeDialog();acctSignIn()};$('#ac-file2').onclick=()=>{closeDialog();saveProjectFile()};$('#ac-home').onclick=()=>{closeDialog();if(typeof installApp==='function')installApp()}}
+/* Ask the browser not to clear this site's storage; quietly, no prompt in most browsers. */
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist().catch(()=>{})})}catch(e){}
+/* Welcome back: if signed in before, offer one tap to reconnect */
+acctPaint();setTimeout(()=>{acctPaint();const info=acctInfo();if(info&&acctReady()&&!acctLive()){const sn=document.createElement('div');sn.className='acct-banner';sn.innerHTML=`<span>Welcome back${info.name?', '+esc(info.name.split(' ')[0]):''}. Reconnect to load your latest work.</span><button class="btn btn-filled sm">Reconnect</button><button class="btn-icon sm" aria-label="Dismiss">${ICONS.x}</button>`;document.body.appendChild(sn);sn.querySelector('.btn-filled').onclick=()=>{sn.remove();acctReconnect()};sn.querySelector('.btn-icon').onclick=()=>sn.remove()}},400);
 
 window.__receipts={go,parseResume,linesFromText,prepLines,toPDF,toDOCX,toTXT,toStandaloneHTML,coverPDF,coverDOCX,checkResume,activeResume,measurePages,state:()=>S,LIBRARY,withIds,verbForms,extractDate,buildEntry,newResume,save,mineBullets,cleanClause,effectiveSettings,analyzeJob,matchJob,kitPageHTML};
 })();
