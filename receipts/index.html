@@ -1019,6 +1019,42 @@ dialog.sheetfull .pbody{overflow:visible}
   @page{margin:0;size:letter}
   .paper.t-banner .p-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.story{max-width:980px}
+.story h1{font-size:30px;line-height:1.15;margin-bottom:6px}
+.story .lede{color:var(--muted);font-size:16px;max-width:64ch}
+.st-steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 22px;flex-wrap:wrap}
+.st-steps li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);background:var(--surface);border-radius:999px;padding:5px 14px 5px 5px}
+.st-steps li i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);font-style:normal;font-size:12px}
+.st-steps li.now{color:var(--on-primary-soft);background:var(--primary-soft)}.st-steps li.now i{background:var(--primary);color:var(--on-primary)}
+.st-steps li.done i{background:var(--ok);color:#fff}
+.st-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.st-how>div{background:var(--surface);border-radius:var(--r-l);padding:18px}
+.st-how b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--on-primary);margin-bottom:10px}
+.st-how h3{font-size:16px;margin-bottom:4px}.st-how p{font-size:14px;color:var(--muted)}
+.st-jobs{display:flex;flex-direction:column;gap:8px;margin:18px 0}
+.st-job{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:var(--r-m);padding:12px 12px 12px 16px}
+.st-job>div{flex:1;min-width:0}
+.st-nav{margin-top:22px;justify-content:flex-end}.st-nav .btn-text:first-child{margin-right:auto}
+.st-top{margin-bottom:16px}
+.st-talk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.st-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-l);overflow:hidden}
+.st-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.st-box textarea{width:100%;min-height:360px;border:0;outline:none;resize:vertical;padding:18px 20px;font-size:17px;line-height:1.6;background:transparent}
+.st-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap}
+.st-meter{flex:1;min-width:80px;height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden}.st-meter i{display:block;height:100%;background:var(--primary);transition:width .3s}
+.st-bar .mic.on{background:var(--bad)}
+.st-qs ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.st-qs button{width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-m);padding:9px 12px;font-size:13.5px}
+.st-qs button:hover{border-color:var(--primary);background:var(--primary-soft)}
+.st-qs li.used button{color:var(--muted);background:var(--surface-2)}
+.st-cands{display:flex;flex-direction:column;gap:6px}
+.st-cand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.st-cand:last-child{border-bottom:0}
+.st-cand input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary)}
+.st-cand input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:15px;background:var(--surface)}
+.st-cand .badges{grid-column:2;display:flex;gap:6px}
+.start-strip button.primary{background:var(--primary);color:var(--on-primary)}.start-strip button.primary svg{color:var(--on-primary)}.start-strip button.primary small{color:var(--on-primary);opacity:.85}
+@media (max-width:860px){.st-talk,.st-how{grid-template-columns:minmax(0,1fr)}.st-box textarea{min-height:260px}.story h1{font-size:24px}}
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -1097,10 +1133,11 @@ const ICONS={
 Object.keys(ICONS).forEach(k=>{ICONS[k]=ICONS[k].replace('<svg ','<svg class="i" aria-hidden="true" focusable="false" ')});
 
 const ALL_TOOLS=[
+  {id:'story',name:'Tell your story',short:'Story',cat:'build',core:true,icon:'mic',lede:'Talk through every job you have had. We turn it into bullets.',time:'15 min',uses:true},
   {id:'builder',name:'Résumé',short:'Résumé',cat:'build',core:true,icon:'doc',lede:'Your master, your versions, the check, and the interview, in one place.',time:'20 min',uses:true},
   {id:'check',name:'Résumé Check',short:'Check',cat:'improve',core:true,icon:'check',lede:'The six-second recruiter read, automated.',time:'2 min',uses:true,hidden:true},
   {id:'tailor',name:'Tailor to a Job',short:'Jobs',cat:'build',core:true,icon:'target',lede:'Paste a posting. See the gaps. Get a tailored copy.',time:'10 min',uses:true},
-  {id:'cover',name:'Cover Letter',short:'Cover letter',cat:'build',core:true,icon:'mail',lede:'Four paragraphs, a coach, and a keyword match.',time:'15 min',uses:true},
+  {id:'cover',name:'Cover Letter',short:'Cover letter',cat:'build',icon:'mail',lede:'Four paragraphs, a coach, and a keyword match.',time:'15 min',uses:true},
   {id:'interview',name:'Interview',short:'Interview',cat:'improve',icon:'mic',lede:'Talk through an experience; we turn it into bullets.',time:'10 min',uses:true,hidden:true},
   {id:'finder',name:'Experience Finder',short:'Finder',cat:'improve',icon:'lamp',lede:'Things you forgot you did, as draft entries.',time:'5 min',uses:true,hidden:true},
   {id:'beforeafter',name:'Before & After',short:'Before & After',cat:'improve',icon:'swap',lede:'Weak bullets made strong, then rewrite your own.',time:'5 min',hidden:true},
@@ -2363,7 +2400,7 @@ function renderNav(){
   <div class="grp" style="margin-top:auto;padding-top:12px"><a href="#prefs" data-go="prefs" ${route.id==='prefs'?'aria-current="page"':''}>${ICONS.gear}<span class="lbl">Settings &amp; data</span></a></div>`;
   const det=$('#rail-more');det.addEventListener('toggle',()=>{S.prefs.moreOpen=det.open;save(['meta'])});
   const bb=$('#bottombar');const cur=id=>route.id===id?'aria-current="page"':'';
-  bb.innerHTML=`<a href="#home" data-go="home" ${cur('home')}>${ICONS.home}<span>Home</span></a><a href="#builder" data-go="builder" ${cur('builder')}>${ICONS.doc}<span>Résumé</span></a><a href="#tailor" data-go="tailor" ${cur('tailor')}>${ICONS.target}<span>Jobs</span></a><a href="#network" data-go="network" ${cur('network')}>${ICONS.people}<span>Network</span></a><button type="button" id="bb-more">${ICONS.more}<span>More</span></button>`;
+  bb.innerHTML=`<a href="#home" data-go="home" ${cur('home')}>${ICONS.home}<span>Home</span></a><a href="#story" data-go="story" ${cur('story')}>${ICONS.mic}<span>Story</span></a><a href="#builder" data-go="builder" ${cur('builder')}>${ICONS.doc}<span>Résumé</span></a><a href="#tailor" data-go="tailor" ${cur('tailor')}>${ICONS.target}<span>Jobs</span></a><button type="button" id="bb-more">${ICONS.more}<span>More</span></button>`;
   $('#bb-more').onclick=openToolMenu;
 }
 function openToolMenu(){openDialog(`<h2>All tools</h2>${Object.keys(CATS).map(c=>`<div class="toolsec" style="margin:14px 0 8px"><h3 style="font-size:15px">${esc(CATS[c])}</h3><span>${esc(CAT_BLURB[c])}</span></div><div class="toollist">${TOOLS.filter(t=>t.cat===c).map(t=>`<a class="tl" href="#${t.id}" data-go="${t.id}" data-cat="${t.cat}"><div class="ico">${ICONS[t.icon]}</div><div><b>${esc(t.name)}</b><span>${esc(t.lede)}</span></div></a>`).join('')}</div>`).join('')}<div class="toolsec" style="margin:14px 0 8px"><h3 style="font-size:15px">Account</h3></div><div class="toollist"><a class="tl" href="#prefs" data-go="prefs" data-cat="learn"><div class="ico">${ICONS.gear}</div><div><b>Settings &amp; data</b><span>Appearance, project files, reset.</span></div></a></div>`,{wide:true})}
@@ -2419,7 +2456,7 @@ function emptyGuideHTML(msg){return `<div class="notice">${ICONS.info}<div><b>${
 function bindEmptyGuide(m){const a=$('[data-act="guide-import"]',m);if(a)a.onclick=e=>{e.preventDefault();openImportDialog('upload')}}
 function footerHTML(){return `<footer class="foot"><div><span class="brand">receipts.</span> <span>career tools with proof</span></div><div class="row" style="gap:18px"><a href="#home-intro" data-go="home-intro">About</a><a href="#guide" data-go="guide">Playbook</a><a href="#prefs" data-go="prefs">Settings &amp; data</a><a href="#" data-help="1">Help</a></div><div>Made by Rashad Oliver · <span title="@rashadtheintern">Rashad the Intern</span> · Nothing you type leaves your computer.</div></footer>`}
 function bindFooter(m){const h=$('[data-help]',m);if(h)h.onclick=e=>{e.preventDefault();openHelp()}}
-function nextStep(){const r=activeResume();if(resumeIsBlank(r))return {h:'Start your résumé',p:'Import the one you have, or build it section by section. Either way you will have a one-page PDF today.',cta:['Open the builder','builder'],alt:['Import instead','import']};
+function nextStep(){const r=activeResume();if(resumeIsBlank(r))return {h:'Start by talking',p:'List every job you have had, then talk through each one out loud. Receipts turns what you say into bullets you can keep or toss.',cta:['Tell your story','story'],alt:['Import a résumé instead','import']};
   const c=checkResume(r);const high=c.issues.filter(i=>i.sev==='high').length,med=c.issues.filter(i=>i.sev==='med').length;
   const job=(S.jobs||[]).find(j=>!j.resumeId);
   if(high)return {h:`Fix ${high} high-impact issue${high===1?'':'s'}`,p:`${r.name} scores ${c.score}. The red items are the ones a recruiter notices in the first six seconds.`,cta:['Open the check','check'],alt:['Open the résumé','builder']};
@@ -2438,7 +2475,7 @@ function renderLanding(m){
   const shot=withIds(RASHAD_2024);const hasOwn=!resumeIsBlank(activeResume());
   m.innerHTML=`<div class="landing">
   <section class="l-hero"><div><div class="eyebrow">${ICONS.check} Free · Nothing you type leaves your computer</div><h1>Build the story. Keep the receipts.</h1><p class="sub">One master résumé with everything you have done. Versions you build by ticking what each job should see. A check that reads like a recruiter, and the people, letters, and offer call that come after.</p>
-    <div class="ctas"><button class="btn btn-filled" id="l-start">${ICONS.doc} Start my résumé</button><button class="btn btn-outline" id="l-import">${ICONS.upload} Import the one I have</button></div>
+    <div class="ctas"><button class="btn btn-filled" id="l-start">${ICONS.mic} Start by talking</button><button class="btn btn-outline" id="l-import">${ICONS.upload} Import the one I have</button></div>
     <p class="fine">Prefer to look around first? <a href="#" id="l-example">Open an example résumé</a> · <a href="#guide" data-go="guide">Read the Playbook</a></p></div>
     <div class="l-shot">${thumbHTML(shot,'landing')}<div class="chipf c1" style="color:var(--ok)">${ICONS.check} Score 92</div><div class="chipf c2" style="color:var(--primary)">${ICONS.download} PDF · Word · Text</div><div class="chipf c3" style="color:var(--warn)">${ICONS.mic} Interview mode</div></div></section>
 
@@ -2467,7 +2504,7 @@ function renderLanding(m){
     <details><summary>Will I lose my work if I switch computers?</summary><p>Save a project file from Settings &amp; data and open it on the other computer. Keep one in your documents folder like you would any other file.</p></details></div></section>
   ${footerHTML()}</div>`;
   fillThumbs(m);bindFooter(m);
-  $('#l-start',m).onclick=()=>{S.prefs.skipLanding=true;save(['meta']);go('builder')};
+  $('#l-start',m).onclick=()=>{S.prefs.skipLanding=true;save(['meta']);go('story')};
   $('#l-import',m).onclick=()=>{S.prefs.skipLanding=true;save(['meta']);openImportDialog('upload')};
   $('#l-example',m).onclick=e=>{e.preventDefault();S.prefs.skipLanding=true;const r=newResume(RASHAD_2024,'Example: Rashad Oliver (2024)','sample');r.sample=true;save(['meta','resume']);toast('Example opened. Your own résumé is one click away under Versions.');go('builder')};
   $('#l-book',m).onclick=()=>{if(hasOwn)openBookSignup(activeResume());else{S.prefs.skipLanding=true;save(['meta']);go('builder')}};
@@ -2537,7 +2574,7 @@ function wsToolbarHTML(r,sub){const blank=resumeIsBlank(r);const c=blank?null:is
   <div class="nm"><input id="ws-name" value="${esc(r.name)}" aria-label="Résumé name" spellcheck="false" autocomplete="off"><div class="menuhost"><button type="button" class="btn-icon sm sw" id="ws-switch" aria-label="Switch résumé" title="Switch résumé" aria-haspopup="menu" aria-expanded="false">${ICONS.chev}</button><div class="menu res" id="ws-resmenu" role="menu"></div></div></div>
   <div class="menuhost morehost"><button type="button" class="btn-icon sm" id="ws-more" aria-label="More actions" title="More" aria-haspopup="menu" aria-expanded="false">${ICONS.dots}</button><div class="menu" id="ws-moremenu" role="menu"></div></div>
   ${seg([['','Edit'],['pick','Pick'],['design','Design'],['versions','Versions']],sub==='content'?'':sub,'builder')}
-  <div class="right"><button type="button" class="scorechip ${cls}" id="ws-score" title="Open the check"><i aria-hidden="true"></i>${c?`<span class="l">Score&nbsp;</span>${c.score}`:'<span class="l">No score yet</span><span class="s">—</span>'}</button><button type="button" class="btn btn-outline sm" id="ws-bank" title="Experiences and bullets not on the page">${ICONS.file} Bank</button><button type="button" class="btn btn-filled sm" id="ws-dl">${ICONS.download} Download</button></div></div>`}
+  <div class="right"><button type="button" class="scorechip ${cls}" id="ws-score" title="Open the check"><i aria-hidden="true"></i>${c?`<span class="l">Score&nbsp;</span>${c.score}`:'<span class="l">No score yet</span><span class="s">—</span>'}</button><button type="button" class="btn btn-filled sm" id="ws-dl">${ICONS.download} Download</button></div></div>`}
 function setupMenu(btn,menu,html,onAct){
   const close=()=>{menu.classList.remove('open');document.body.classList.remove('menu-open');btn.setAttribute('aria-expanded','false');document.removeEventListener('click',onDoc,true);document.removeEventListener('keydown',onKey)};
   const onDoc=e=>{if(menu.contains(e.target)||btn.contains(e.target))return;close()};
@@ -3514,7 +3551,7 @@ VIEWS.network=function(m,sub){const N=netState();const U=netUI();U.tab=sub&&['pe
 };
 /* ===================== Résumé workspace v4: entries you tick on and off, bullets as rows, a bank of everything else, check and interview built in ===================== */
 const BUILD={open:new Set(),panel:'page',bankQ:'',draft:null};
-function startStripHTML(){return `<div class="start-strip" id="startstrip"><div>${ICONS.lamp} Three ways to start</div><button type="button" data-act="import">${ICONS.upload}<span>Import my résumé<small>PDF, Word, or text. We sort it; you confirm.</small></span></button><button type="button" data-act="paste">${ICONS.copy}<span>Paste the text<small>From LinkedIn, a doc, an old file.</small></span></button><button type="button" data-act="examples">${ICONS.book}<span>Start from an example<small>Rashad’s versions and six more.</small></span></a></div>`}
+function startStripHTML(){return `<div class="start-strip" id="startstrip"><div>${ICONS.lamp} How do you want to start?</div><button type="button" data-act="story" class="primary">${ICONS.mic}<span>Talk through my jobs<small>Recommended. List them, talk, keep the best bullets.</small></span></button><button type="button" data-act="import">${ICONS.upload}<span>Import my résumé<small>PDF, Word, or text. We sort it; you confirm.</small></span></button><button type="button" data-act="paste">${ICONS.copy}<span>Paste the text<small>From LinkedIn, a doc, an old file.</small></span></button><button type="button" data-act="examples">${ICONS.book}<span>Start from an example<small>Rashad’s versions and six more.</small></span></a></div>`}
 function entryTitle(T,it){if(T.single)return 'Summary';if(T.skills)return it.org||'Skill group';return [it.org,it.role].filter(Boolean).join(' — ')||'New entry'}
 function hiddenBullets(it){return Array.isArray(it.bank)?it.bank:[]}
 function bulletRowHTML(text,i,on,thr,kind){kind=kind||(on?'v':'h');const long=text.length>thr+8;return `<div class="brow ${on?'':'off'} ${long?'long':''}" data-brow="${kind}:${i}"><button type="button" class="drag" data-drag="bul" aria-label="Move bullet (drag, or arrow keys)" title="Drag to reorder">${ICONS.grip}</button><input type="checkbox" class="bon" data-bon="${kind}:${i}" ${on?'checked':''} ${kind==='d'?'disabled':''} aria-label="${on?'On the page':'In the bank'}" title="${on?'On the page. Untick to park it in the bank.':'In the bank. Tick to put it back on the page.'}"><textarea rows="1" data-bt="${kind}:${i}" placeholder="Verb, what you did, for whom, with what result" spellcheck="true">${esc(text)}</textarea><button type="button" class="btn-icon xs" data-act="verb" title="Start with a stronger verb" aria-label="Verb">${ICONS.bolt}</button><button type="button" class="btn-icon xs" data-act="bdel" title="Delete bullet" aria-label="Delete bullet">${ICONS.x}</button></div>`}
@@ -3528,7 +3565,7 @@ function entryHTML(r,s,T,it,check){const iss=entryIssues(check,it.id);const open
       <div class="dates">${dateField('From','start',it.start)}${it.current?`<label class="field"><span class="lbl">To</span><input type="text" value="Current" disabled></label>`:dateField('To','end',it.end)}<label class="chk"><input type="checkbox" data-k="current" ${it.current?'checked':''}> Current</label></div>
       <div class="field full bul"><div class="lbl-row"><span class="lbl">Bullets</span><span class="small muted">Tick = on the page. Untick parks it in the bank. Drag to reorder.</span></div><div class="bul-list" data-bullets>${(()=>{const d=BUILD.draft&&BUILD.draft.id===it.id?BUILD.draft:null;const rows=bl.map((t,i)=>bulletRowHTML(t,i,true,thr));if(d){const at=Math.min(Math.max(0,d.at==null?bl.length:d.at),bl.length);rows.splice(at,0,bulletRowHTML('',0,true,thr,'d'))}return rows.join('')})()}${hb.map((t,i)=>bulletRowHTML(t,i,false,thr)).join('')}</div><div class="row" style="margin-top:6px;justify-content:space-between"><button type="button" class="btn btn-text xs" data-act="badd">${ICONS.plus} Add bullet</button><div class="linecount"><span>${bl.length} on the page</span>${long?`<span class="over">${long} over one line (~${thr} characters)</span>`:''}<span>${nums} with numbers</span></div></div></div>
       ${fieldHTML('Note (prints after the bullets)','desc',it.desc,{full:true,ph:s.type==='education'?'GPA 3.6 · Dean’s List · Relevant coursework: …':'Optional'})}</div>
-      <div class="row" style="margin-top:10px"><button type="button" class="btn btn-tonal xs" data-act="interview">${ICONS.mic} Interview me about this</button>${S.interviews&&S.interviews['e:'+it.id]?'<span class="badge ok">interview notes saved</span>':''}</div>`}
+      <div class="row" style="margin-top:10px"><button type="button" class="btn btn-tonal xs" data-act="interview">${ICONS.mic} Talk this one out</button>${S.interviews&&S.interviews['e:'+it.id]?'<span class="badge ok">interview notes saved</span>':''}</div>`}
   return `<article class="entry ${it.hidden?'off':''} ${open?'open':''} ${iss.length&&!it.hidden?'flag':''}" data-item="${it.id}">
     <div class="ehead"><button type="button" class="drag" data-drag="ent" aria-label="Move entry (drag, or arrow keys)" title="Drag to reorder">${ICONS.grip}</button>${T.single?'':`<input type="checkbox" class="eon" data-eon="${it.id}" ${it.hidden?'':'checked'} aria-label="${it.hidden?'In the bank':'On the page'}" title="${it.hidden?'In the bank. Tick to put it on the page.':'On the page. Untick to park it in the bank.'}">`}<button type="button" class="etitle" data-act="toggle-open" aria-expanded="${open}"><span class="name">${esc(entryTitle(T,it))}</span><span class="sum">${summary}</span></button>${iss.length&&!it.hidden?`<button type="button" class="badge warn" data-act="issues" title="${esc(iss.map(x=>x.title).join(' · '))}">${iss.length} to fix</button>`:''}<div class="menuhost"><button type="button" class="btn-icon sm" data-act="emenu" aria-label="Entry actions" aria-haspopup="menu">${ICONS.dots}</button><div class="menu" role="menu"></div></div></div>
     ${open?`<div class="ebody">${body}</div>`:''}</article>`}
@@ -3636,7 +3673,7 @@ function bindContent(m,r){
   ed.addEventListener('paste',e=>{const el=e.target;if(el.tagName!=='TEXTAREA'||el.dataset.bt==null)return;const txt=(e.clipboardData||window.clipboardData).getData('text');if(!/\n/.test(txt.trim()))return;e.preventDefault();const ent=el.closest('[data-item]');const [,it]=findItem(ent.dataset.item);const lines=txt.split(/\n+/).map(x=>x.replace(BULLET_RE,'').trim()).filter(Boolean);const [kind,i]=el.dataset.bt.split(':');const bl=bulletList(it);if(kind==='v'){const cur=el.value.trim();bl.splice(+i,1,...(cur?[cur+' '+lines[0]]:[lines[0]]),...lines.slice(1))}else bl.push(...lines);BUILD.draft=null;it.bullets=bl.join('\n');save();rerenderContent(m,r);toast(`${lines.length} bullets pasted`)});
   const onAct=async e=>{const btn=e.target.closest('[data-act]');if(!btn)return;e.preventDefault();const act=btn.dataset.act;
     if(act==='startmine'){openImportDialog('upload');return}if(act==='startblank'){newResume(BLANK_RESUME(),'My résumé','blank');save(['meta','resume']);go('builder');return}
-    if(act==='import'){openImportDialog('upload');return}if(act==='paste'){openImportDialog('paste');return}if(act==='examples'){go('builder-versions');return}
+    if(act==='story'){go('story');return}if(act==='import'){openImportDialog('upload');return}if(act==='paste'){openImportDialog('paste');return}if(act==='examples'){go('builder-versions');return}
     if(act==='bank-ideas'){BUILD.panel='bank';if(window.innerWidth<=1180)openBuilderSheet(m,r,'bank');else renderPanel(m,r);return}
     if(act==='toggle-basic'){if(BUILD.open.has('basic'))BUILD.open.delete('basic');else BUILD.open.add('basic');rerenderContent(m,r);return}
     if(act==='addsec'){const name=await promptDialog('New section','Section name','e.g. Certifications');if(!name)return;r.sections.push(withIds({sections:[mkSec('custom',name)]}).sections[0]);save();rerenderContent(m,r);setTimeout(()=>{const el=$(`#s-${r.sections[r.sections.length-1].id}`);el&&el.scrollIntoView({behavior:'smooth'})},50);return}
@@ -3645,13 +3682,13 @@ function bindContent(m,r){
     if(act==='toggle-open'){if(BUILD.open.has(it.id))BUILD.open.delete(it.id);else BUILD.open.add(it.id);rerenderContent(m,r);return}
     if(act==='issues'){BUILD.panel='check';if(window.innerWidth<=1180)openBuilderSheet(m,r,'check');else renderPanel(m,r);return}
     if(act==='verb'){const ta=btn.closest('.brow').querySelector('textarea');openVerbMenu(btn,ta,!!it.current,r);return}
-    if(act==='interview'){openInterviewSheet({type:'entry',itemId:it.id},m,r);return}
+    if(act==='interview'){openStory(it.id);return}
     if(act==='add'){const n=mkItem({id:uid()});s.items.push(n);BUILD.open.add(n.id);if(!T.single&&!T.skills)BUILD.draft={id:n.id,at:null};save();rerenderContent(m,r);const inp=$(`[data-item="${n.id}"] input:not([type=checkbox])`);inp&&inp.focus();return}
     if(act==='badd'){BUILD.draft={id:it.id,at:null};rerenderContent(m,r);const ta=$(`[data-item="${it.id}"] textarea[data-bt="d:0"]`);ta&&ta.focus();return}
     if(act==='bdel'){const row=btn.closest('.brow');const [kind,bi]=row.dataset.brow.split(':');if(kind==='v'){const bl=bulletList(it);const [t]=bl.splice(+bi,1);it.bullets=bl.join('\n');save();rerenderContent(m,r);showUndo('Bullet deleted',()=>{const b2=bulletList(it);b2.splice(+bi,0,t);it.bullets=b2.join('\n');save();rerenderContent(m,r)})}else{const hb=hiddenBullets(it);hb.splice(+bi,1);it.bank=hb;save();rerenderContent(m,r)}return}
     if(act==='skillback'){const hb=hiddenBullets(it);const [t]=hb.splice(+btn.dataset.i,1);it.desc=(it.desc?it.desc+', ':'')+t;it.bank=hb;save();rerenderContent(m,r);return}
     if(act==='emenu'){const menu=btn.nextElementSibling;const close=setupMenu(btn,menu,()=>`<button type="button" role="menuitem" data-ma="interview">${ICONS.mic} Interview me about this</button><button type="button" role="menuitem" data-ma="dup">${ICONS.copy} Duplicate</button>${i>0?`<button type="button" role="menuitem" data-ma="up">${ICONS.up} Move up</button>`:''}${i<s.items.length-1?`<button type="button" role="menuitem" data-ma="down">${ICONS.down} Move down</button>`:''}<button type="button" role="menuitem" data-ma="park">${it.hidden?ICONS.eye+' Put back on the page':ICONS.file+' Park in the bank'}</button><div class="hd">Move to</div>${r.sections.filter(x=>x!==s&&!(TYPES[x.type]||TYPES.custom).single&&!(TYPES[x.type]||TYPES.custom).skills).map(x=>`<button type="button" role="menuitem" data-ma="moveto" data-to="${x.id}">${ICONS.arrow} ${esc(x.title)}</button>`).join('')}<div class="sep"></div><button type="button" role="menuitem" data-ma="del" style="color:var(--bad)">${ICONS.trash} Delete</button>`,(ma,el)=>{
-        if(ma==='interview')openInterviewSheet({type:'entry',itemId:it.id},m,r);
+        if(ma==='interview')openStory(it.id);
         else if(ma==='dup'){const c=deepClone(it);c.id=uid();s.items.splice(i+1,0,c);BUILD.open.add(c.id);save();rerenderContent(m,r)}
         else if(ma==='up'){[s.items[i-1],s.items[i]]=[s.items[i],s.items[i-1]];save();rerenderContent(m,r)}
         else if(ma==='down'){[s.items[i+1],s.items[i]]=[s.items[i],s.items[i+1]];save();rerenderContent(m,r)}
@@ -3794,6 +3831,72 @@ $('#dlg').addEventListener('cancel',e=>{e.preventDefault();closeDialog()});
 {const t=(location.hash||'').replace('#','');go(t||'home',{noFocus:true})}
 window.addEventListener('beforeunload',()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}});
 /* test hook (read-only helpers; nothing here changes behavior) */
+/* ===================== Story mode: list every job, talk through each one, then tick the bullets worth keeping ===================== */
+const STORY_GOAL=150;
+const STORY_QS=[
+  'What did a normal day or week look like? Walk me through it.',
+  'Who were you helping, and what did they need from you?',
+  'What did you make, fix, or start that was not there before you?',
+  'How many? How much? How often? Guess if you have to.',
+  'What problem came up, and what did you do about it?',
+  'What did your boss or teammates thank you for or keep asking you to do?',
+  'What tools, software, or skills did you use?',
+  'What would have broken if you had quit halfway through?',
+  'What are you proudest of from this?'];
+
+function storyState(){S.story=S.story||{step:'intro',idx:0};return S.story}
+function storyJobs(r){const out=[];r.sections.forEach(s=>{const T=TYPES[s.type]||TYPES.custom;if(T.single||T.skills||s.type==='education'||s.type==='awards')return;s.items.forEach(it=>out.push({s,it}))});return out}
+function storyText(id){const st=S.interviews&&S.interviews['e:'+id];return st&&st.answers&&st.answers.dump||''}
+function setStoryText(id,v){S.interviews=S.interviews||{};const k='e:'+id;S.interviews[k]=S.interviews[k]||{answers:{}};S.interviews[k].answers.dump=v;S.interviews[k].updatedAt=nowISO()}
+function storyClean(t){let s=String(t||'');STORY_QS.forEach(q=>{s=s.split('('+q+')').join('\n')});return s.replace(/^\s*(so )?basically,?\s*/gim,'')}
+function wc(t){return (String(t).trim().match(/\S+/g)||[]).length}
+function openStory(itemId){const r=activeResume();const st=storyState();const jobs=storyJobs(r);const i=jobs.findIndex(j=>j.it.id===itemId);if(i>=0){st.idx=i;st.step='talk'}save(['meta']);go('story')}
+function dictationTip(){const ua=navigator.userAgent||'';if(/iPhone|iPad|Android/i.test(ua))return 'Tap the microphone on your keyboard and just talk.';if(/Mac/i.test(ua))return 'On a Mac, press the Fn (🌐) key twice to start dictation, then just talk.';if(/Windows/i.test(ua))return 'On Windows, press Windows + H to start voice typing, then just talk.';return 'Use your device’s voice typing and just talk.'}
+function storyStepsHTML(step){const steps=[['jobs','1','List every job'],['talk','2','Talk through each one'],['pick','3','Keep the best bullets']];const order={intro:0,jobs:1,talk:2,pick:3,done:4};return `<ol class="st-steps">${steps.map(([k,n,l])=>`<li class="${order[step]>order[k]?'done':order[step]===order[k]?'now':''}"><i>${order[step]>order[k]?'✓':n}</i>${l}</li>`).join('')}</ol>`}
+VIEWS.story=function(m){const r=activeResume();const st=storyState();const jobs=storyJobs(r);if(st.idx>=jobs.length)st.idx=Math.max(0,jobs.length-1);
+  const step=st.step;let body='';
+  if(step==='intro'){body=`<div class="st-intro"><h1>Let’s get it all out first.</h1><p class="lede">Most résumés are thin because people start by writing bullets. We start by talking. You will tell me about every job you have had, out loud, messy, in your own words. Then Receipts pulls out the bullets and you keep the good ones.</p>
+    <div class="st-how"><div><b>1</b><h3>List every job</h3><p>Paid, unpaid, campus, family business, the summer gig. If you did it more than a few weeks, it counts.</p></div><div><b>2</b><h3>Word-vomit each one</h3><p>Talk, don’t type. A few minutes per job. Questions on the side keep you going. Nothing you say here prints.</p></div><div><b>3</b><h3>Keep the best bullets</h3><p>We turn what you said into bullet drafts with the verbs and numbers up front. Tick the good ones; the rest wait in your bank.</p></div></div>
+    <div class="callout" style="margin-top:18px">${ICONS.mic}<div><b>Use your voice.</b> ${speechAvailable()?'Press “Speak” on each job and talk like you are telling a friend. ':''}${esc(dictationTip())} It is faster than typing and you will remember twice as much.</div></div>
+    <div class="row" style="margin-top:22px"><button class="btn btn-filled" id="st-go">${jobs.length?`Start · ${jobs.length} job${jobs.length===1?'':'s'} so far`:'Start'}</button><button class="btn btn-text" id="st-skip">I’d rather fill in the résumé myself</button></div></div>`}
+  else if(step==='jobs'){body=`<h1>Every job you’ve had</h1><p class="lede">Just the name, your title, and roughly when. You will fill in the rest by talking. Most recent first is fine; order does not matter yet.</p>
+    <div class="st-jobs">${jobs.map(({s,it},i)=>`<div class="st-job"><div><b>${esc(it.org||'Untitled')}</b>${it.role?` <span class="muted">— ${esc(it.role)}</span>`:''}<div class="small muted">${esc(s.title)}${range(it,'abbr')?' · '+esc(range(it,'abbr')):''}</div></div>${wc(storyText(it.id))>=40?`<span class="badge ok">talked · ${wc(storyText(it.id))} words</span>`:''}<button type="button" class="btn-icon sm" data-jdel="${it.id}" aria-label="Remove ${esc(it.org)}">${ICONS.x}</button></div>`).join('')||'<div class="empty">Nothing yet. Add your first job below.</div>'}</div>
+    <form class="card st-add" id="st-add"><h3>Add a job</h3><div class="grid2"><label class="field"><span class="lbl">Where</span><input id="sa-org" placeholder="Target, Howard SGA, Uncle’s barbershop" required></label><label class="field"><span class="lbl">Your title</span><input id="sa-role" placeholder="Cashier, Treasurer, Intern"></label><label class="field"><span class="lbl">From</span><input id="sa-start" placeholder="May 2024"></label><label class="field"><span class="lbl">To</span><input id="sa-end" placeholder="Aug 2024 or Present"></label><label class="field full"><span class="lbl">What kind</span><select id="sa-sec"><option value="employment">Work experience</option><option value="activities">Leadership &amp; affiliations</option><option value="volunteering">Volunteer</option><option value="projects">Project</option></select></label></div><div class="row" style="margin-top:12px"><button class="btn btn-tonal" type="submit">${ICONS.plus} Add</button><span class="small muted">Then add the next one. Clubs, teams, and side hustles count.</span></div></form>
+    <div class="row st-nav"><button class="btn btn-text" id="st-back">Back</button><button class="btn btn-filled" id="st-next" ${jobs.length?'':'disabled'}>Start talking →</button></div>`}
+  else if(step==='talk'){const j=jobs[st.idx];if(!j){st.step='jobs';return VIEWS.story(m)}const t=storyText(j.it.id);const words=wc(storyClean(t));const pct=Math.min(100,Math.round(words/STORY_GOAL*100));
+    body=`<div class="st-top"><span class="small muted">Job ${st.idx+1} of ${jobs.length}</span><h1>${esc(j.it.org||'This job')}${j.it.role?` <span class="muted">· ${esc(j.it.role)}</span>`:''}</h1><p class="lede">Tell me everything you did here. Don’t write bullets, don’t clean it up. Just talk.</p></div>
+    <div class="st-talk"><div><div class="st-box"><textarea id="st-text" placeholder="So basically I…">${esc(t)}</textarea><div class="st-bar"><div class="st-meter"><i style="width:${pct}%"></i></div><span class="small" id="st-wc">${words?words+' words':'0 words'} · ${words>=STORY_GOAL?'great, keep going if there’s more':'aim for '+STORY_GOAL+'+'}</span>${speechAvailable()?`<button type="button" class="btn btn-filled sm mic" id="st-mic">${ICONS.mic}<span class="t">Speak</span></button>`:''}</div></div>
+      <p class="small muted" style="margin-top:8px">${ICONS.mic} ${esc(dictationTip())}</p></div>
+      <aside class="card st-qs"><h3>Keep going</h3><p class="small muted">Answer any of these, in any order. Tap one to drop it in as a prompt.</p><ul>${STORY_QS.map((q,i)=>`<li><button type="button" data-q="${i}">${esc(q)}</button></li>`).join('')}</ul></aside></div>
+    <div class="row st-nav"><button class="btn btn-text" id="st-back">← ${st.idx?'Previous job':'Job list'}</button><button class="btn btn-outline" id="st-skipjob">Skip this job</button><button class="btn btn-filled" id="st-next" ${words<15?'disabled':''}>Pull out bullets →</button></div>`}
+  else if(step==='pick'){const j=jobs[st.idx];if(!j){st.step='jobs';return VIEWS.story(m)}const cands=mineBullets({dump:storyClean(storyText(j.it.id))});const nums=numbersIn({dump:storyClean(storyText(j.it.id))});const existing=bulletList(j.it);
+    body=`<div class="st-top"><span class="small muted">Job ${st.idx+1} of ${jobs.length}</span><h1>${esc(j.it.org||'This job')}${j.it.role?` <span class="muted">· ${esc(j.it.role)}</span>`:''}</h1><p class="lede">Here is what you said, as bullet drafts. Tick the ones worth keeping and fix the wording right here. Unticked ones go to your bank, not the trash.</p></div>
+    ${nums.length?`<div class="row" style="margin-bottom:12px"><span class="small muted">Numbers we heard:</span>${nums.map(n=>`<span class="chip sm on">${esc(n)}</span>`).join('')}</div>`:''}
+    <div class="card"><div class="st-cands">${cands.map((c,i)=>`<label class="st-cand"><input type="checkbox" data-ci="${i}" ${c.score>=2&&i<5?'checked':''}><input type="text" data-ct="${i}" value="${esc(c.text)}"><span class="badges">${c.num?'<span class="badge ok">number</span>':'<span class="badge warn">add a number?</span>'}${c.verb?'':'<span class="badge warn">start with a verb</span>'}</span></label>`).join('')||`<div class="empty">Not enough to work with yet. Go back and say a little more, especially what you did and for whom.</div>`}</div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn btn-text sm" id="st-addown">${ICONS.plus} Write one myself</button></div></div>
+    ${existing.length?`<p class="small muted" style="margin-top:12px">Already on this entry: ${existing.length} bullet${existing.length===1?'':'s'}. New ones are added after them.</p>`:''}
+    <div class="row st-nav"><button class="btn btn-text" id="st-back">← Talk more</button><button class="btn btn-filled" id="st-next">${st.idx<jobs.length-1?'Keep these · next job →':'Keep these · finish'}</button></div>`}
+  else{const talked=jobs.filter(j=>wc(storyText(j.it.id))>=40).length;body=`<div class="st-intro"><h1>That’s the hard part done.</h1><p class="lede">You talked through ${talked} of ${jobs.length} job${jobs.length===1?'':'s'}. Your bullets are on the résumé now. Next: open it, put the strongest bullet first in each entry, and run the check.</p><div class="row" style="margin-top:20px"><button class="btn btn-filled" id="st-open">Open my résumé</button><button class="btn btn-outline" id="st-again">Back to the job list</button></div></div>`}
+  m.innerHTML=`<div class="tool story">${storyStepsHTML(step)}${body}</div>`;
+  const B=id=>$(id,m);
+  if(step==='intro'){B('#st-go').onclick=()=>{st.step='jobs';save(['meta']);render()};B('#st-skip').onclick=()=>{S.prefs.skipLanding=true;save(['meta']);go('builder')}}
+  if(step==='jobs'){B('#st-add').onsubmit=e=>{e.preventDefault();const org=B('#sa-org').value.trim();if(!org)return;const type=B('#sa-sec').value;let s=r.sections.find(x=>x.type===type);if(!s){s=withIds({sections:[mkSec(type)]}).sections[0];const ei=r.sections.findIndex(x=>x.type==='education');r.sections.splice(ei>=0?ei+1:r.sections.length,0,s)}const endRaw=B('#sa-end').value.trim();const cur=/^(present|current|now)$/i.test(endRaw);s.items.unshift(mkItem({id:uid(),org,role:B('#sa-role').value.trim(),start:parseDateInput(B('#sa-start').value),end:cur?'':parseDateInput(endRaw),current:cur}));save();render();setTimeout(()=>{const o=$('#sa-org');o&&o.focus()},30)};
+    $$('[data-jdel]',m).forEach(b=>b.onclick=()=>{for(const s of r.sections){const i=s.items.findIndex(x=>x.id===b.dataset.jdel);if(i>=0){const [it]=s.items.splice(i,1);save();render();showUndo(`Removed ${it.org||'job'}`,()=>{s.items.splice(i,0,it);save();render()});return}}});
+    B('#st-back').onclick=()=>{st.step='intro';save(['meta']);render()};B('#st-next').onclick=()=>{st.step='talk';st.idx=0;save(['meta']);render()}}
+  if(step==='talk'){const j=jobs[st.idx];const ta=B('#st-text');const upd=()=>{setStoryText(j.it.id,ta.value);const w=wc(storyClean(ta.value));B('#st-wc').textContent=`${w} words · ${w>=STORY_GOAL?'great, keep going if there’s more':'aim for '+STORY_GOAL+'+'}`;$('.st-meter i',m).style.width=Math.min(100,Math.round(w/STORY_GOAL*100))+'%';B('#st-next').disabled=w<15;save(['meta'])};ta.oninput=debounce(upd,250);ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+    $$('[data-q]',m).forEach(b=>b.onclick=()=>{const q=STORY_QS[+b.dataset.q];ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n\n':'')+'('+q+') ';b.closest('li').classList.add('used');ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);upd()});
+    let rec=null;const mic=B('#st-mic');const stop=()=>{if(rec){try{rec.stop()}catch(e){}rec=null}};if(mic)mic.onclick=()=>{if(rec){stop();return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;rec=new SR();rec.continuous=true;rec.interimResults=true;rec.lang=navigator.language||'en-US';const base=ta.value;let fin='';rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t.trim()+'. ';else interim+=t}ta.value=(base+(base&&!/\s$/.test(base)?' ':'')+fin+interim);upd()};rec.onend=()=>{rec=null;mic.classList.remove('on');mic.querySelector('.t').textContent='Speak'};rec.onerror=ev=>toast(ev.error==='not-allowed'?'Microphone blocked. Allow it in the address bar, or use your keyboard’s mic.':'Voice stopped ('+ev.error+').');try{rec.start();mic.classList.add('on');mic.querySelector('.t').textContent='Listening… tap to stop'}catch(e){toast('Could not start the microphone')}};
+    B('#st-back').onclick=()=>{stop();upd();if(st.idx>0){st.idx--;st.step='talk'}else st.step='jobs';save(['meta']);render();window.scrollTo(0,0)};
+    B('#st-skipjob').onclick=()=>{stop();upd();if(st.idx<jobs.length-1){st.idx++;st.step='talk'}else st.step='done';save(['meta']);render();window.scrollTo(0,0)};
+    B('#st-next').onclick=()=>{stop();upd();st.step='pick';save(['meta']);render();window.scrollTo(0,0)}}
+  if(step==='pick'){const j=jobs[st.idx];
+    B('#st-addown').onclick=()=>{const box=$('.st-cands',m);const i=$$('.st-cand',box).length;const empty=$('.empty',box);if(empty)empty.remove();box.insertAdjacentHTML('beforeend',`<label class="st-cand"><input type="checkbox" data-ci="${i}" checked><input type="text" data-ct="${i}" placeholder="Verb + what you did + result"></label>`);$(`[data-ct="${i}"]`,box).focus()};
+    B('#st-back').onclick=()=>{st.step='talk';save(['meta']);render()};
+    B('#st-next').onclick=()=>{const keep=[],bank=[];$$('.st-cand',m).forEach(row=>{const t=$('input[type=text]',row).value.trim();if(!t)return;($('input[type=checkbox]',row).checked?keep:bank).push(t)});const it=j.it;const bl=bulletList(it);keep.forEach(t=>{if(!bl.includes(t))bl.push(t)});it.bullets=bl.join('\n');it.bank=(it.bank||[]).concat(bank.filter(t=>!(it.bank||[]).includes(t)));it.hidden=false;save();toast(keep.length?`${keep.length} bullet${keep.length===1?'':'s'} added to ${it.org||'this job'}`:'Saved to your bank');
+      if(st.idx<jobs.length-1){st.idx++;st.step='talk'}else st.step='done';save(['meta']);render();window.scrollTo(0,0)}}
+  if(step==='done'){B('#st-open').onclick=()=>{S.prefs.skipLanding=true;save(['meta']);go('builder')};B('#st-again').onclick=()=>{st.step='jobs';save(['meta']);render()}}
+};
+
 window.__receipts={go,parseResume,linesFromText,prepLines,toPDF,toDOCX,toTXT,toStandaloneHTML,coverPDF,coverDOCX,checkResume,activeResume,measurePages,state:()=>S,LIBRARY,withIds,verbForms,extractDate,buildEntry,newResume,save,mineBullets,cleanClause,effectiveSettings,analyzeJob,matchJob,kitPageHTML};
 })();
 </script>
